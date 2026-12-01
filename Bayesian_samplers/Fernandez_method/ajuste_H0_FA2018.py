@@ -304,3 +304,36 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+'''
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --out Standard_S2C14L --GEHRbase Standard.csv --zmax 0.1
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance linear --out Standard_S2C14l --GEHRbase Standard.csv --zmax 0.1
+
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --out Standard_L --GEHRbase Standard.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --out Joint_L --GEHRbase Joint_eR_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --out PLRC_all_L --GEHRbase PLRC_all_eR_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --out PLRC_nZr_L --GEHRbase PLRC_nZ_eR_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --out PLRC_nZt_L --GEHRbase PLRC_nZ_eT_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --out PLRC_Zr_L --GEHRbase PLRC_Z_eR_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --out PLRC_Zt_L --GEHRbase PLRC_Z_eT_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --out TRGB_r_L --GEHRbase TRGB_eR_recal.csv
+
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance linear --out Standard_l --GEHRbase Standard.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance linear --out Joint_l --GEHRbase Joint_eR_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance linear --out PLRC_all_l --GEHRbase PLRC_all_eR_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance linear --out PLRC_nZr_l --GEHRbase PLRC_nZ_eR_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance linear --out PLRC_nZt_l --GEHRbase PLRC_nZ_eT_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance linear --out PLRC_Zr_l --GEHRbase PLRC_Z_eR_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance linear --out PLRC_Zt_l --GEHRbase PLRC_Z_eT_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance linear --out TRGB_r_l --GEHRbase TRGB_eR_recal.csv
+
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --include-z-errors --out Standard_Lzer --GEHRbase Standard.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --include-z-errors --out Joint_Lzer --GEHRbase Joint_eR_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --include-z-errors --out PLRC_all_Lzer --GEHRbase PLRC_all_eR_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --include-z-errors --out PLRC_nZr_Lzer --GEHRbase PLRC_nZ_eR_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --include-z-errors --out PLRC_nZt_Lzer --GEHRbase PLRC_nZ_eT_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --include-z-errors --out PLRC_Zr_Lzer --GEHRbase PLRC_Z_eR_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --include-z-errors --out PLRC_Zt_Lzer --GEHRbase PLRC_Z_eT_recal.csv
+python3 ajuste_H0_FA2018.py Compilation2026_trunc.csv --distance lcdm --include-z-errors --out TRGB_r_Lzer --GEHRbase TRGB_eR_recal.csv
+'''
