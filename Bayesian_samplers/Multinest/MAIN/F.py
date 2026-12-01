@@ -164,7 +164,7 @@ class Lsig_Ho_sampler:
         ):
             return -np.inf
         try:
-            d_l = (const.c.to(u.km/u.s) / cosmo.H0) * (z + ((1/2)*(1-q0)*(z**2)) )
+            d_l = (const.c.to(u.km/u.s) / cosmo.H0) * (z + ((1/2)*(1-q0)*(z**2)) - ((1/6)*(1-q0-(3*(q0**2))+1)*(z**3)))
         except Exception:
             return -np.inf            
         if np.any(
@@ -177,7 +177,19 @@ class Lsig_Ho_sampler:
             + 25.0
         )
         # d(mu)/dz exacto para una cosmologia plana FLRW
-        dmu_dz = (10* ((q0-1)*z-1) ) / (z * np.log(10) * ((q0-1)*z-2)) 
+        #dmu_dz = (10* ((q0-1)*z-1) ) / (z * np.log(10) * ((q0-1)*z-2))
+
+        #def dmu_dz_cosmo_poly(z, q0):
+        #    """Derivada d(mu)/dz para la expansion polinómica en z con parametro q0."""
+        #    z = np.asarray(z, dtype=float)
+        c2 = 0.5 * (1.0 - q0)
+        c3 = -(1.0 / 6.0) * (1.0 - q0 - 3.0 * (q0**2) + 1.0)
+        num = 1.0 + 2.0 * c2 * z + 3.0 * c3 * (z**2)
+        den = z + c2 * (z**2) + c3 * (z**3)
+        dmu_dz =  (5.0 / np.log(10.0)) * (num / den)
+
+
+
         mu_model_err[hiig] = (
             np.abs(dmu_dz) * ez
         )
@@ -248,10 +260,10 @@ class Lsig_Ho_sampler:
 
 
         def prior_transform(u):
-            alpha = 20 + 20 * u[0]     # 20 -> 40
-            beta  =  10 * u[1]     # 0 -> 10
-            h    =  0.5 +  0.5 * u[2]     # 0.5 -> 1.0
-            q0   =  -0.65 + 0.3 * u[3]     # -0.65 -> -0.35
+            alpha = 32.5 + 2.0 * u[0]     # 32.5 -> 34.5
+            beta  =  4.5 + 1.0 * u[1]     # 4.5 -> 5.5
+            h    =  0.6 +  0.2 * u[2]     # 0.5 -> 1.0
+            q0   =  -1.5 + 1.5 * u[3]     # -1.0 -> 0.5
             return np.array([alpha, beta, h, q0])
 
         def loglike(theta):
@@ -267,7 +279,7 @@ class Lsig_Ho_sampler:
             n_dims=n_dims,
             outputfiles_basename=self.prefix,
             evidence_tolerance=0.5,
-            n_live_points=1000, # n_live_points=2500
+            n_live_points=2500, # n_live_points=2500
             multimodal=True,
             verbose=False
         )

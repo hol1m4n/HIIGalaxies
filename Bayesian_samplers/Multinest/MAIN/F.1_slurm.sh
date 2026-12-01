@@ -28,7 +28,7 @@ current_anchor="${anchors_sets[$SLURM_ARRAY_TASK_ID]}"
 echo "Ejecutando para el anchor: $current_anchor (Índice: $SLURM_ARRAY_TASK_ID)"
 
 python3 F.py \
-    --dataset Compilation2026_whole.csv \
-    --z_cut 0.16 \
+    --dataset Compilation2026_main.csv \
+    --z_cut 0.17 \
     --sub_id 1 \
     --anchor_data "$current_anchor" || exit 1
